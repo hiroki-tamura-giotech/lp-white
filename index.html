@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- プレビュー公開用。-->
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="これまでの経験を活かし、新たなキャリアへ踏み出すためのGIVE CREATIONの転職支援サービスです。経験の棚卸しから、年収と働き方の両方に納得できる転職まで伴走します。">
   <title>その経験、もっと評価される会社がある。｜GIVE CREATION</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +28,7 @@
       --mist: #f3f6f9;
       --white: #fff;
       --shadow: 0 18px 44px rgba(16, 43, 82, .12);
+      --shadow-card: 0 1px 2px rgba(16, 43, 82, .04), 0 14px 28px -22px rgba(16, 43, 82, .48);
       --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
       --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
       --num: "Montserrat", "Noto Sans JP", sans-serif;
@@ -42,7 +45,7 @@
       -webkit-font-smoothing: antialiased;
       line-height: 1.9;
     }
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; height: auto; }
     button, input, select { font: inherit; }
     a { color: inherit; text-decoration: none; }
     p, li { letter-spacing: .03em; }
@@ -96,24 +99,23 @@
     .btn-secondary:hover { color: var(--purple); border-color: var(--purple); box-shadow: 0 9px 20px rgba(16, 43, 82, .12); }
     .inline-cta { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 34px; text-align: left; }
     .inline-cta p { margin: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.7; }
-    .inline-cta .btn { min-width: 250px; min-height: 50px; border-radius: 7px; font-size: 13px; }
+    .inline-cta .btn { min-width: 250px; min-height: 50px; font-size: 13px; }
 
     /* ============ 追従ヘッダー ============ */
     .site-header {
       display: flex;
       position: fixed; top: 0; left: 0; right: 0; z-index: 60;
       align-items: center; gap: 12px;
-      height: 72px; padding: 0 clamp(22px, 4vw, 64px);
+      /* 左右のインセットは .section のコンテンツ列(min(1120px) + clamp余白)と同値にして、
+         ロゴ/CTAが各セクションの内容と同じ縦ラインに揃うようにする */
+      height: 72px; padding: 0 max(clamp(28px, 5vw, 76px), calc((100% - 1120px) / 2));
       background: rgba(255, 255, 255, .92);
       border-bottom: 1px solid var(--line);
       box-shadow: 0 8px 28px rgba(7, 28, 54, .06);
       backdrop-filter: blur(16px) saturate(1.08);
     }
-    .site-header img { height: 31px; width: auto; mix-blend-mode: multiply; }
-    .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 36px); margin-left: auto; }
-    .site-nav a { color: var(--muted); font-size: 11.5px; font-weight: 600; transition: color .2s ease; }
-    .site-nav a:hover { color: var(--blue); }
-    .site-header .btn { min-height: 42px; padding: 8px 22px; font-size: 12.5px; }
+    .site-header img { height: 31px; width: auto; }
+    .site-header .btn { margin-left: auto; min-height: 42px; padding: 8px 22px; font-size: 12.5px; }
 
     .page { background: #fff; position: relative; overflow-x: clip; }
 
@@ -148,14 +150,10 @@
     }
     .hero-copy { position: relative; z-index: 3; align-self: center; padding-bottom: 8px; }
     .hero-kicker {
-      display: inline-flex; align-items: center; gap: 10px;
-      margin-bottom: 18px; padding: 8px 14px;
-      background: rgba(255, 255, 255, .78);
-      border: 1px solid rgba(23, 105, 176, .38);
-      border-radius: 4px;
-      color: var(--blue); font-size: 12.5px; font-weight: 600;
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--blue); font-size: 12.5px; font-weight: 600; letter-spacing: .24em;
     }
-    .hero-kicker::before { content: ""; width: 8px; height: 8px; background: var(--orange); transform: rotate(45deg); }
     .hero h1 {
       margin: 0 0 16px;
       font-family: var(--serif);
@@ -164,13 +162,19 @@
       color: var(--navy);
     }
     .hero h1 em { font-style: normal; color: var(--blue); }
+    .hero-h1-tail { white-space: nowrap; }
     .hero-mobile-break { display: none; }
     .hero-lead { margin: 0; max-width: 560px; color: #273b55; font-size: clamp(13px, 1.05vw, 15px); line-height: 2; }
+    .hero-cta { margin-top: 28px; }
+    .hero-cta .btn { min-height: 60px; min-width: 300px; padding: 16px 40px; font-size: 16px; }
+    .hero-cta-note { margin: 12px 0 0 8px; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .05em; }
     .hero-awards { width: min(500px, 100%); margin-top: 18px; }
     .hero-award-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .hero-award { aspect-ratio: 1; display: grid; place-items: center; }
     .hero-award img { width: 100%; height: 100%; object-fit: contain; }
-    .hero-award-note { margin: 8px 0 0; color: #566477; font-size: 8.5px; line-height: 1.6; text-align: center; }
+    .hero-award-note { margin: 8px 0 0; color: #566477; font-size: 10px; line-height: 1.6; text-align: center; }
+    .hero-awards-sp-stack { display: none; }
+    .hero-award-note-sp { display: none; }
     .hero-visual { position: relative; min-height: 470px; align-self: end; pointer-events: none; }
     .hero-visual::before {
       content: ""; position: absolute; width: 400px; height: 400px; right: 10px; bottom: 22px;
@@ -218,6 +222,8 @@
       font-weight: 600; letter-spacing: .025em; line-height: 1.6;
     }
     .section-title .accent { color: var(--blue); font-weight: 700; }
+    /* 文節の途中で折り返させない(「に」「る、」等が1行に孤立するのを防ぐ) */
+    .phrase { white-space: nowrap; }
     .section-sub { margin: 14px auto 0; max-width: 660px; color: var(--muted); font-size: 14px; line-height: 1.9; letter-spacing: .05em; }
 
     .hero-lead,
@@ -251,7 +257,7 @@
       background: linear-gradient(90deg, #fff 0, #fff var(--pain-image-zone), #f5f9fc 100%);
       border: 1px solid #e4e9ef;
       border-radius: 14px;
-      box-shadow: 0 8px 25px rgba(16, 43, 82, .05);
+      box-shadow: var(--shadow-card);
     }
     .pain-copy { min-width: 0; }
     .pain small { display: block; color: #27313d; font-size: 10.5px; font-weight: 600; letter-spacing: .055em; }
@@ -326,8 +332,7 @@
     .reason > p { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; max-width: 560px; }
 
     .fig { position: relative; z-index: 2; border: 1px solid var(--line); border-radius: 14px; background: #f8fafc; padding: 20px; }
-    .fig-label { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--faint); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; }
-    .fig-label::before { content: ""; width: 7px; height: 7px; background: var(--orange); transform: rotate(45deg); }
+    .fig-label { display: block; margin-bottom: 14px; color: var(--faint); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; }
     .fig-docs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
     .fig-doc { padding: 15px 16px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
     .fig-doc.good { border-color: rgba(23, 105, 176, .45); box-shadow: 0 10px 26px rgba(23, 105, 176, .1); }
@@ -335,19 +340,26 @@
     .fig-doc.good small { color: var(--blue); }
     .fig-doc p { margin: 0; font-size: 12.5px; line-height: 1.85; }
     .fig-doc .kw { background: linear-gradient(transparent 62%, rgba(255, 218, 82, .55) 62%); font-weight: 700; }
-    .fig-docs .arrow { align-self: center; color: var(--blue); font-weight: 700; }
+    .fig-docs .arrow {
+      align-self: center; justify-self: center;
+      position: relative; width: 12px; height: 12px;
+      color: var(--blue); font-size: 0;
+    }
+    .fig-docs .arrow::after {
+      content: ""; position: absolute; inset: 0;
+      width: 7px; height: 7px; margin: auto;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(-45deg);
+    }
     .fig-checks { display: grid; gap: 8px; }
     .fig-checks > div {
-      display: grid; grid-template-columns: 8px 1fr auto; gap: 12px; align-items: center;
+      display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
       padding: 12px 14px; border-radius: 9px; background: #fff; border: 1px solid var(--line);
       font-size: 12.5px; font-weight: 600;
     }
-    .fig-checks .c {
-      width: 7px;
-      height: 7px;
-      background: var(--orange);
-      transform: rotate(45deg);
-    }
+    .fig-checks .c { color: var(--blue); font-size: 12.5px; font-weight: 700; line-height: 1; }
+    .fig-checks .c::before { content: "✓"; }
     .fig-checks b { color: var(--blue); font-size: 12.5px; text-align: right; }
     .fig-priorities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .fig-priority { padding: 14px 15px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
@@ -391,8 +403,13 @@
     .award-copy .award-label { margin: 0 0 7px; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
     .award-copy h3 { margin: 0; color: var(--navy); font-family: var(--serif); font-size: clamp(17px, 1.55vw, 21px); font-weight: 650; line-height: 1.55; letter-spacing: .035em; }
     .award-copy p { margin: 8px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.8; }
-    .award-result { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; min-width: 108px; }
-    .award-result span { padding: 5px 9px; border: 1px solid rgba(86, 52, 181, .2); border-radius: 999px; background: rgba(255, 255, 255, .58); color: var(--purple); font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+    .award-result { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; min-width: 118px; }
+    .award-rank { display: grid; justify-items: end; gap: 2px; margin: 0; }
+    .award-rank-cat { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+    .award-rank-num { display: flex; align-items: baseline; gap: 3px; color: var(--navy); font-size: 11.5px; font-weight: 700; }
+    .award-rank-num .num { font-size: 20px; line-height: .95; }
+    .award-streak { display: flex; align-items: baseline; gap: 3px; margin: 0; color: var(--navy); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .award-streak .num { font-size: 20px; line-height: .95; }
     .awards-note { margin: 15px 0 0; color: var(--faint); font-size: 10px; line-height: 1.7; text-align: right; }
 
     /* ============ 04 求人例 ============ */
@@ -443,7 +460,7 @@
       display: flex; flex-direction: column;
       padding: 24px 24px 20px;
       background: #fff; border: 1px solid var(--line); border-radius: 14px;
-      box-shadow: 0 8px 25px rgba(16, 43, 82, .05);
+      box-shadow: var(--shadow-card);
     }
     .job small { display: block; margin-bottom: 6px; color: var(--blue); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
     .job h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 700; line-height: 1.65; color: var(--navy); }
@@ -463,30 +480,16 @@
     }
     .cases-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; width: min(1120px, 100%); margin: 0 auto; }
     .cases-head-row .section-head { text-align: left; margin-bottom: 40px; }
-    .cases-arrows { display: flex; gap: 8px; margin-bottom: 46px; }
-    .cases-arrows button {
-      width: 46px; height: 46px; border-radius: 50%;
-      border: 1px solid #c8d6e2; background: #fff; cursor: pointer;
-      color: var(--blue); font-size: 16px;
-      transition: all .25s ease;
-    }
-    .cases-arrows button:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
     .cases-scroller {
-      display: grid; grid-auto-flow: column; grid-auto-columns: min(360px, 84vw);
+      display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin: 0 calc(-1 * clamp(28px, 5vw, 76px));
-      padding: 6px clamp(28px, 5vw, 76px) 28px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
+      padding: 6px 0 8px;
     }
-    .cases-scroller::-webkit-scrollbar { display: none; }
     .case {
-      scroll-snap-align: center;
       display: flex; flex-direction: column;
       padding: 26px 26px 22px;
       background: #fff; border: 1px solid #e4e9ef; border-radius: 16px;
-      box-shadow: 0 1px 2px rgba(16, 43, 82, .04), 0 14px 28px -22px rgba(16, 43, 82, .48);
+      box-shadow: var(--shadow-card);
     }
     .case-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
     .case-avatar {
@@ -499,19 +502,19 @@
     .case-flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; margin-bottom: 12px; }
     .case-flow > div { padding: 12px 8px; border-radius: 10px; background: var(--mist); text-align: center; }
     .case-flow > div.to { background: linear-gradient(135deg, var(--navy), #1c3a6b); color: #fff; }
-    .case-flow small { display: block; font-size: 9px; opacity: .7; font-weight: 700; letter-spacing: .08em; }
+    .case-flow small { display: block; font-size: 10px; opacity: .7; font-weight: 700; letter-spacing: .08em; }
     .case-flow b { display: block; font-size: 12.5px; line-height: 1.55; }
     .case-flow .arrow { align-self: center; color: var(--blue); font-weight: 700; }
     .case-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .case-nums > div { padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: #f8fafc; }
-    .case-nums small { display: block; color: var(--faint); font-size: 9.5px; font-weight: 600; }
+    .case-nums small { display: block; color: var(--faint); font-size: 10px; font-weight: 600; }
     .case-nums b { color: var(--blue); font-size: 14px; font-weight: 700; }
     .case-nums b .num { font-size: 20px; line-height: 1; }
     .case-nums .case-salary { white-space: nowrap; font-size: 11px; }
     .case-nums .case-salary .num { font-size: 18px; }
     .case blockquote { margin: 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.85; }
     .case-voice-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
-    .case-voice-label { color: var(--navy); font-size: 9.5px; font-weight: 700; letter-spacing: .1em; }
+    .case-voice-label { color: var(--navy); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
     .case blockquote .stars { color: var(--gold-deep); letter-spacing: 2px; font-size: 11px; white-space: nowrap; }
     .case blockquote p { margin: 0; color: var(--ink); font-weight: 500; }
     .cases .u-note { text-align: center; }
@@ -551,7 +554,7 @@
       display: flex; flex: 0 0 calc((100% - 36px) / 3); flex-direction: column; scroll-snap-align: start;
       padding: 0;
       background: rgba(255,255,255,.96); border: 1px solid rgba(16,43,82,.2); border-radius: 10px;
-      box-shadow: 0 1px 2px rgba(16, 43, 82, .04), 0 14px 28px -22px rgba(16, 43, 82, .48);
+      box-shadow: var(--shadow-card);
     }
     .adviser-visual {
       position: relative; height: 226px; overflow: hidden;
@@ -575,7 +578,7 @@
       letter-spacing: .015em; text-shadow: 0 2px 14px rgba(0,0,0,.3);
     }
     .adviser-name h3 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: .04em; }
-    .adviser-name h3 span { display: block; margin-top: 4px; font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: .12em; color: rgba(255,255,255,.58); }
+    .adviser-name h3 span { display: block; margin-top: 4px; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .12em; color: rgba(255,255,255,.58); }
     .adviser-body { display: flex; flex: 1; flex-direction: column; padding: 0; }
     .adviser-content { padding: 18px 26px 24px; }
     .adviser-specialty { margin: 0 0 14px; color: var(--navy); font-family: var(--serif); font-size: 17px; font-weight: 650; line-height: 1.55; }
@@ -585,13 +588,29 @@
     .adviser-tags span + span::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 1px; background: rgba(16,43,82,.16); }
     .adviser .bio { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.95; }
     .advisers-note { margin-top: 16px; text-align: center; }
-    .advisers-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 4px; }
-    .advisers-dots { display: flex; align-items: center; gap: 7px; }
-    .advisers-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(16,43,82,.2); cursor: pointer; transition: width .25s ease, border-radius .25s ease, background .25s ease; }
-    .advisers-dots button.is-active { width: 24px; border-radius: 99px; background: var(--blue); }
-    .advisers-arrows { display: flex; gap: 7px; }
-    .advisers-arrows button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid rgba(16,43,82,.22); border-radius: 50%; background: rgba(255,255,255,.72); color: var(--navy); font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
-    .advisers-arrows button:hover { border-color: var(--blue); background: #fff; color: var(--blue); }
+    /* 送りボタンはカード列の左右端に振り分け(列が横に動くことを配置で示す) */
+    .advisers-viewport { position: relative; }
+    .advisers-arrow {
+      position: absolute; top: calc(50% - 9px); z-index: 2;
+      display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      border: 1px solid rgba(16,43,82,.5); border-radius: 50%;
+      background: #fff; color: var(--navy); font-size: 15px; cursor: pointer;
+      transform: translateY(-50%);
+      transition: border-color .2s, color .2s, opacity .2s;
+    }
+    .advisers-arrow-prev { left: -22px; }
+    .advisers-arrow-next { right: -22px; }
+    .advisers-arrow:hover { border-color: var(--blue); color: var(--blue); }
+    .advisers-arrow:disabled { opacity: .3; cursor: default; }
+    /* 進捗レール: 目盛りの1区画=コンサルタント1人。表示中の範囲を青で示す */
+    .advisers-controls { display: flex; align-items: center; justify-content: center; margin-top: 4px; }
+    .advisers-rail-track { display: flex; gap: 4px; width: min(260px, 70%); }
+    .advisers-rail-track button {
+      flex: 1; box-sizing: content-box; height: 2px; padding: 14px 0;
+      border: 0; background: rgba(16,43,82,.18); background-clip: content-box;
+      cursor: pointer; transition: background .25s ease;
+    }
+    .advisers-rail-track button.is-active { background: var(--blue); background-clip: content-box; }
 
     /* ============ 08 流れ ============ */
     .flow { background: #fff; }
@@ -624,7 +643,7 @@
     .flow-step .n { display: block; margin-bottom: 8px; font-family: var(--display-num); font-weight: 700; font-size: 17px; line-height: 1; letter-spacing: .04em; color: var(--sky); }
     .flow-step h3 { margin: 0 0 7px; font-size: 15px; font-weight: 700; color: var(--navy); }
     .flow-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
-    .flow-step small { display: block; margin-top: 9px; color: var(--blue); font-size: 9.5px; font-weight: 650; }
+    .flow-step small { display: block; margin-top: 9px; color: var(--blue); font-size: 10px; font-weight: 650; }
 
     /* ============ 10 FAQ ============ */
     .faq { background: #fff; }
@@ -657,33 +676,42 @@
     .closing-copy > p { max-width: 430px; margin: 0 0 26px; color: rgba(255, 255, 255, .72); font-size: 14px; line-height: 1.95; }
     .closing-meta { display: flex; flex-wrap: wrap; gap: 7px 16px; margin: 0; color: rgba(255, 255, 255, .5); font-size: 11px; }
     .closing-copy > .closing-meta { margin: 0; }
-    .closing-meta span { position: relative; padding-left: 14px; }
-    .closing-meta span::before { content: ""; position: absolute; left: 1px; top: .48em; width: 5px; height: 5px; border: 1px solid var(--gold); transform: rotate(45deg); }
+    .closing-meta span { position: relative; padding-left: 15px; }
+    .closing-meta span::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; }
     .closing-form { scroll-margin-top: 96px; padding: 32px 34px 30px; background: rgba(255,255,255,.96); border: 1px solid rgba(16,43,82,.14); border-radius: 12px; box-shadow: 0 24px 64px rgba(16,43,82,.14); color: var(--ink); }
     .closing-form-head { margin-bottom: 22px; }
-    .closing-form-head small { display: block; margin-bottom: 5px; color: var(--blue); font-size: 9px; font-weight: 750; letter-spacing: .15em; }
+    .closing-form-head small { display: block; margin-bottom: 5px; color: var(--blue); font-size: 10px; font-weight: 750; letter-spacing: .15em; }
     .closing-form-head h3 { margin: 0 0 6px; color: var(--navy); font-family: var(--serif); font-size: 21px; font-weight: 650; }
     .closing-form-head p { margin: 0; color: var(--muted); font-size: 11.5px; }
     .closing-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 12px; }
     .closing-field { display: block; }
     .closing-field--wide { grid-column: 1 / -1; }
     .closing-field > span { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; color: var(--navy); font-size: 10.5px; font-weight: 700; }
-    .closing-field em { padding: 2px 5px; background: var(--blue); color: #fff; font-size: 8px; font-style: normal; font-weight: 700; }
     .closing-field input,
     .closing-field select { width: 100%; height: 50px; padding: 0 13px; border: 1px solid #ced9e3; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; outline: none; transition: border-color .2s, box-shadow .2s; }
     .closing-field input:focus,
     .closing-field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,105,176,.1); }
     .closing-field input::placeholder { color: #9ba8b5; }
-    .closing-submit { width: 100%; margin-top: 20px; border-radius: 7px; font-size: 14px; }
-    .closing-privacy { margin: 11px 0 0; color: var(--faint); font-size: 9.5px; line-height: 1.7; text-align: center; }
+    /* 未選択のselectは入力欄のプレースホルダーと同じグレーに(選択後は本文色に戻る) */
+    .closing-field select:invalid { color: #9ba8b5; }
+    .closing-field select option { color: var(--ink); }
+    .closing-field select option[value=""] { color: #9ba8b5; }
+    .closing-submit { width: 100%; margin-top: 20px; font-size: 14px; }
+    /* 送信ボタン直下の法務文言。リンクは下線で示し、色は本文と同じにする
+       (青=行動を促す色をここで使うと、唯一の行動である送信と競合するため) */
+    .closing-privacy { margin: 11px 0 0; color: #5b6a80; font-size: 10px; line-height: 1.7; text-align: center; }
+    .closing-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(91, 106, 128, .55); }
+    .closing-privacy a:hover { text-decoration-color: currentColor; }
     .closing-success { padding: 72px 20px; text-align: center; }
     .closing-success h3 { margin: 0 0 10px; color: var(--navy); font-family: var(--serif); font-size: 24px; }
     .closing-success p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .footer { background: #051425; color: #9aa7ba; padding: 42px clamp(28px, 5vw, 76px) 46px; }
-    .footer-inner { width: min(1120px, 100%); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
-    .footer-logo { height: 36px; width: auto; filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; opacity: .92; }
-    .footer-nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 11.5px; }
-    .footer-copy { width: 100%; margin-top: 6px; font-size: 10.5px; color: #5b6a80; }
+    /* 構成はblue版に合わせた中央寄せの縦積み(ロゴ→社名・許可番号→リンク→©) */
+    .footer-inner { width: min(1120px, 100%); margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .footer-logo { height: 36px; width: auto; margin-bottom: 12px; }
+    .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 12px; font-size: 11.5px; }
+    .footer-company { margin: 0 0 10px; font-size: 11px; line-height: 1.8; }
+    .footer-copy { margin: 0; font-size: 10.5px; color: #5b6a80; }
 
     /* ============ モバイル追従CTA ============ */
     .sticky-cta {
@@ -696,6 +724,11 @@
       backdrop-filter: blur(12px);
     }
     .sticky-cta .btn { flex: 1; min-height: 44px; font-size: 12.5px; padding: 7px 14px; }
+    /* ヒーローCTA通過後に出現・フォーム表示中は隠す(JSで.is-shownを制御)。
+       transformだけだと画面外でもフォーカス可能なままなので visibility を併用して
+       タブ順・支援技術から外す(visibilityは離散的に切り替わるためスライドは維持される) */
+    .sticky-cta { visibility: hidden; transform: translateY(calc(100% + 24px)); transition: transform .35s ease, visibility .35s; }
+    .sticky-cta.is-shown { visibility: visible; transform: none; }
 
     /* ============ 01〜最終CTA：連続バックグラウンド ============ */
     .content-gradient {
@@ -722,13 +755,7 @@
     .content-gradient .closing .section-no { color: var(--purple); }
     .content-gradient .closing-copy > p,
     .content-gradient .closing-meta { color: var(--muted); }
-    .content-gradient .closing-meta span::before { color: var(--purple); }
     .content-gradient .footer { color: var(--muted); }
-    .content-gradient .footer-logo {
-      filter: none;
-      mix-blend-mode: multiply;
-      opacity: .9;
-    }
     .content-gradient .footer-copy { color: var(--faint); }
 
     /* ============ レスポンシブ ============ */
@@ -737,10 +764,9 @@
       .hero-person { right: -183px; }
     }
     @media (max-width: 1080px) {
-      .site-nav { gap: 16px; }
-      .site-nav a:nth-child(2) { display: none; }
       .adviser { flex-basis: calc((100% - 18px) / 2); }
       .jobs-grid { grid-template-columns: 1fr 1fr; }
+      .cases-scroller { grid-template-columns: 1fr 1fr; }
       .awards-layout { grid-template-columns: 1fr; gap: 32px; }
       .awards-intro .section-sub { max-width: 560px; }
       .closing-inner { grid-template-columns: 1fr; }
@@ -756,8 +782,10 @@
       .closing h2 { font-size: clamp(28px, 3vw, 39px); }
     }
     @media (max-width: 900px) {
-      .site-nav { display: none; }
-      .site-header .btn { margin-left: auto; }
+      /* 左右の余白がボタン幅を下回るため、送りボタンは下段の左右端へ(レールを挟む形) */
+      .advisers-arrow { top: auto; bottom: -41px; transform: none; }
+      .advisers-arrow-prev { left: 0; }
+      .advisers-arrow-next { right: 0; }
       .hero { min-height: 600px; align-items: flex-start; }
       .hero-inner { position: static; display: block; padding-top: 94px; }
       .hero-copy { max-width: 650px; }
@@ -770,19 +798,37 @@
       html { scroll-padding-top: 0; }
       .site-header { position: absolute; height: 60px; padding: 0 12px 0 16px; }
       .site-header img { height: 25px; }
-      .site-header .btn { min-height: 39px; padding: 7px 14px; font-size: 11.5px; }
-      .hero { min-height: clamp(650px, 100svh, 820px); }
-      .hero-inner { padding: 72px 20px 22px; }
-      .hero-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(540px, calc(100svh - 106px), 690px); }
-      .hero-kicker { margin-bottom: 41px; }
-      .hero-message { position: absolute; top: 44%; left: 0; right: 0; transform: translateY(-50%); }
-      .hero h1 { margin-bottom: 21px; font-size: clamp(32px, 8.7vw, 35px); line-height: 1.46; }
+      .site-header .btn { display: none; }
+      .hero { min-height: max(650px, 100svh); }
+      .hero-inner { padding: 72px 20px 88px; }
+      .hero-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: max(540px, calc(100svh - 160px)); }
+      .hero-kicker { margin-bottom: 26px; }
+      .hero-message { width: 100%; }
+      .hero h1 { margin-bottom: 21px; font-size: clamp(32px, 8.7vw, 35px); line-height: 1.46; text-shadow: 0 0 2px #fff, 0 0 3px rgba(255,255,255,.98), 0 0 5px rgba(255,255,255,.96), 0 0 10px rgba(255,255,255,.9), 0 0 20px rgba(255,255,255,.8); }
       .hero-mobile-break { display: inline; }
-      .hero-lead { max-width: 520px; line-height: 2.05; }
-      .hero-awards { width: 100%; margin-top: auto; margin-bottom: 34px; padding: 0; border: 0; border-radius: 0; background: transparent; backdrop-filter: none; }
-      .hero-award-note { margin-top: 10px; }
-      .hero-visual { inset: 0; opacity: .2; }
-      .hero-person { right: clamp(-445px, -52svh, -385px); bottom: 0; width: clamp(880px, 117svh, 990px); }
+      .hero-lead { max-width: 520px; line-height: 2.05; text-shadow: 0 0 1px #fff, 0 0 2px #fff, 0 0 3px rgba(255,255,255,.98), 0 0 6px rgba(255,255,255,.95), 0 0 12px rgba(255,255,255,.85); }
+      .hero-cta { margin-top: 24px; width: 100%; text-align: center; }
+      .hero-cta .btn { width: min(320px, 100%); min-width: 0; min-height: 56px; padding: 14px 20px; font-size: 15px; }
+      .hero-cta-note { margin: 10px 0 0; font-size: 11px; text-shadow: 0 0 1px #fff, 0 0 2px #fff, 0 0 3px rgba(255,255,255,.98), 0 0 6px rgba(255,255,255,.95), 0 0 12px rgba(255,255,255,.85); }
+      /* margin-top:auto で下端に寄せつつ、padding-top で最低24pxの間隔を確保
+         (縦に余裕のない端末で安心材料とバッジが密着するのを防ぐ) */
+      .hero-awards { width: 100%; margin-top: auto; margin-bottom: 24px; padding: 24px 0 0; border: 0; border-radius: 0; background: transparent; backdrop-filter: none; }
+      .hero-award-grid { display: none; }
+      .hero-awards-sp-stack { display: grid; gap: 14px; width: min(250px, 74%); margin-inline: auto; }
+      .hero-awards-sp-stack img { width: 100%; height: auto; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px rgba(255,255,255,.98)) drop-shadow(0 0 12px rgba(255,255,255,.9)); }
+      .hero-award-note-pc { display: none; }
+      .hero-award-note-sp { display: inline; }
+      .hero-award-note { margin-top: 10px; text-shadow: 0 0 1px #fff, 0 0 2px #fff, 0 0 3px rgba(255,255,255,.98), 0 0 6px rgba(255,255,255,.95), 0 0 12px rgba(255,255,255,.85); }
+      /* 人物を半透明化(出現アニメの .rev.is-visible{opacity:1} に詳細度で負けないよう上書き)
+         +白ベール(下・右)でテキストゾーンのコントラストを確保 */
+      .hero-visual, .hero-visual.rev.is-visible { inset: 0; opacity: .32; }
+      .hero-person { right: clamp(-560px, -52svh, -385px); bottom: 0; width: clamp(880px, 117svh, 1160px); }
+      .hero::after {
+        content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background:
+          linear-gradient(0deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.4) 36%, rgba(255,255,255,0) 60%),
+          linear-gradient(90deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.3) 72%, rgba(255,255,255,.46) 100%);
+      }
       .pains-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -812,6 +858,8 @@
       /* 02 理由セクション：スクロールでカードが重なっていくスタック演出 */
       .reasons-list { --reason-stack-top: max(28px, env(safe-area-inset-top)); display: flow-root; width: 100%; min-width: 0; margin-inline: auto; margin-bottom: -92px; }
       .reason { box-sizing: border-box; position: sticky; width: 100%; max-width: 100%; margin-inline: auto; margin-bottom: 24px; box-shadow: none; }
+      /* PCの「上へはみ出す」演出はoverflow:hiddenで数字が見切れるため、SPはカード内に収める */
+      .reason-ghost { top: 4px; right: 10px; font-size: 88px; }
       .reason.rev { opacity: 1; transform: none; transition: none; }
       .reason:nth-of-type(1) { top: var(--reason-stack-top); z-index: 1; margin-bottom: 140px; }
       .reason:nth-of-type(2) { top: calc(var(--reason-stack-top) + 24px); z-index: 2; margin-bottom: 116px; }
@@ -823,11 +871,12 @@
       .fig-docs .fig-doc,
       .fig-docs .fig-doc.good { box-sizing: border-box; width: 100%; margin: 0; transform: none; }
       .fig-docs .arrow {
-        position: static; justify-self: center; transform: rotate(90deg);
+        position: static; justify-self: center;
         width: 26px; height: 26px; display: grid; place-items: center;
-        margin: -2px 0; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+        margin: -4px 0 2px; border: 1px solid var(--line); border-radius: 50%; background: #fff;
         box-shadow: 0 6px 14px rgba(16, 43, 82, .12); z-index: 3;
       }
+      .fig-docs .arrow::after { transform: rotate(45deg); }
 
       /* 確認項目は2列にして高さを圧縮 */
       .fig-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -852,9 +901,8 @@
       .awards-title-small { font-size: 19px; line-height: 1.5; }
       .awards-title-main { max-width: 100%; margin: 4px 0; font-size: clamp(28px, 8.4vw, 34px); line-height: 1.4; white-space: normal; }
       .awards-intro .section-sub { box-sizing: border-box; width: 100%; max-width: 340px; margin: 16px auto 0; padding: 0; font-size: 13px; line-height: 1.9; overflow-wrap: anywhere; }
-      .awards-list { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; overflow-y: hidden; margin-inline: -20px; padding: 2px 20px 12px; border-top: 0; scroll-padding-inline: 20px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-      .awards-list::-webkit-scrollbar { display: none; }
-      .award-card { box-sizing: border-box; flex: 0 0 calc(100vw - 64px); display: grid; grid-template-columns: clamp(82px, 25vw, 96px) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 10px 14px; width: calc(100vw - 64px); max-width: 340px; min-width: 0; min-height: 228px; padding: 21px 18px; border: 1px solid rgba(16, 43, 82, .14); border-radius: 12px; background: rgba(255, 255, 255, .62); scroll-snap-align: start; scroll-snap-stop: always; }
+      .awards-list { display: grid; gap: 12px; padding: 2px 0 4px; border-top: 0; }
+      .award-card { box-sizing: border-box; display: grid; grid-template-columns: clamp(82px, 25vw, 96px) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 10px 14px; width: 100%; min-width: 0; min-height: 0; padding: 21px 18px; border: 1px solid rgba(16, 43, 82, .14); border-radius: 12px; background: rgba(255, 255, 255, .62); }
       .award-company { grid-column: 1; grid-row: 1 / span 2; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; padding-top: 3px; }
       .award-company-logo { max-width: 100%; }
       .award-company-logo img { max-width: 100%; }
@@ -862,17 +910,21 @@
       .award-company-logo--hitachi img,
       .award-company-logo--omron img { width: 82px; }
       .award-copy { grid-column: 2; width: 100%; min-width: 0; }
-      .award-copy .award-label { margin-bottom: 5px; font-size: 8.5px; letter-spacing: .07em; overflow-wrap: anywhere; }
+      .award-copy .award-label { margin-bottom: 5px; font-size: 10px; letter-spacing: .07em; overflow-wrap: anywhere; }
       .award-copy h3 { font-size: 16px; line-height: 1.55; }
       .award-copy p { margin-top: 6px; font-size: 10.5px; line-height: 1.75; overflow-wrap: anywhere; }
-      .award-result { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: flex-start; width: 100%; margin-top: 0; min-width: 0; }
-      .award-result span { padding: 4px 7px; font-size: 8.5px; }
+      .award-result { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 6px 24px; width: 100%; margin-top: 0; min-width: 0; }
+      .award-rank { justify-items: start; }
+      .award-rank-num .num { font-size: 16px; }
+      .award-streak .num { font-size: 16px; }
       .awards-note { margin-top: 8px; text-align: left; }
       .jobs-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 28px; }
       .jobs-tabs button { min-height: 50px; padding: 9px 6px; font-size: 11.5px; }
       .jobs-grid { grid-template-columns: 1fr; }
       .advisers-grid { max-width: none; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
       .adviser { flex-basis: min(82vw, 360px); }
+      /* カードが見切れてスクロールできることが分かるため、送りボタンは不要 */
+      .advisers-arrow { display: none; }
       .mobile-reveal-off .rev {
         opacity: 1 !important;
         transform: none !important;
@@ -897,13 +949,12 @@
       .flow-grid.is-visible .flow-step::before { transform: translateX(-50%) scale(1.08); }
       .flow-step .n { grid-column: 1; margin: 0; font-size: 14px; }
       .flow-step h3 { grid-column: 2; margin: 0; font-size: 14px; }
-      .flow-step small { grid-column: 3; margin: 0; white-space: nowrap; font-size: 9px; }
+      .flow-step small { grid-column: 3; margin: 0; white-space: nowrap; font-size: 10px; }
       .flow-step p { grid-column: 2 / -1; margin-top: 4px; font-size: 10.5px; line-height: 1.65; }
       .inline-cta { flex-direction: column; gap: 12px; margin-top: 28px; text-align: center; }
       .inline-cta .btn { width: 100%; min-width: 0; }
       .cases-head-row { flex-direction: column; align-items: stretch; }
-      .cases-arrows { display: none; }
-      .cases-scroller { margin-inline: -20px; padding-inline: 20px; }
+      .cases-scroller { grid-template-columns: 1fr; gap: 12px; }
       .section { padding: 62px 20px; }
       .awards { padding-block: 50px 42px; }
       .jobs { padding-block: 42px 54px; }
@@ -913,8 +964,18 @@
       .closing-form { padding: 26px 20px 24px; }
       .closing-fields { grid-template-columns: 1fr; }
       .closing-field--wide { grid-column: auto; }
-      .footer { padding-bottom: 110px; }
       .sticky-cta { display: flex; }
+      .logo-marquee { padding: 24px 0 12px; }
+      .logo-marquee-row + .logo-marquee-row { margin-top: 10px; }
+      .logo-marquee-group { gap: 10px; padding-right: 10px; }
+      .logo-marquee-item { flex: 0 0 112px; width: 112px; height: 60px; }
+      .logo-marquee-track--ltr { animation-duration: 40s; }
+      .logo-marquee-track--rtl { animation-duration: 40s; }
+    }
+    @media (max-width: 720px) and (max-height: 830px) {
+      /* 小型・低背端末: FVの中身が画面高を超えてheroが伸びるため、svh基準のスケールでは
+         人物が下にずり落ちて顔がCTA帯に降りる。コンテンツ由来のhero高(約820px)に合わせ固定拡大 */
+      .hero-person { right: -491px; width: 1060px; }
     }
     @media (max-width: 480px) {
       .pains-answer h3 .mark { font-size: 23px; }
@@ -938,13 +999,7 @@
 <body>
 <!-- 追従ヘッダー -->
 <header class="site-header">
-  <img src="assets/images/givecreation-logo.jpg" alt="GIVE CREATION">
-  <nav class="site-nav" aria-label="主要メニュー">
-    <a href="#reasons">選ばれる理由</a>
-    <a href="#jobs">求人例</a>
-    <a href="#cases">転職事例</a>
-    <a href="#advisers">アドバイザー</a>
-  </nav>
+  <img width="564" height="265" src="assets/images/givecreation-logo.png" alt="GIVE CREATION">
   <a class="btn btn-primary" href="#entry">無料で相談</a>
 </header>
 
@@ -956,27 +1011,35 @@
       <div class="hero-copy">
         <p class="hero-kicker rev">メーカー特化型の転職エージェント</p>
         <div class="hero-message">
-          <h1 class="rev rev-d1">その経験、<br><em><span class="mark">もっと評価される</span></em><br class="hero-mobile-break">会社がある。</h1>
-          <p class="hero-lead rev rev-d2">これまで培った経験やスキルを丁寧にひもとき、あなた自身もまだ知らないキャリアの可能性をご提案します。</p>
+          <h1 class="rev rev-d1">その経験、<br><em><span class="mark">もっと評価される</span></em><br class="hero-mobile-break"><span class="hero-h1-tail">会社がある。</span></h1>
+          <p class="hero-lead rev rev-d2">これまで培った経験や<br class="sp-br">スキルを丁寧にひもとき、<br class="sp-br">あなた自身もまだ知らない<br class="sp-br">キャリアの可能性をご提案します。</p>
+          <div class="hero-cta rev rev-d2">
+            <a class="btn btn-primary" href="#entry">無料でキャリア相談する ›</a>
+            <p class="hero-cta-note">✓相談無料　✓入力は約60秒　✓しつこい連絡なし</p>
+          </div>
         </div>
         <div class="hero-awards rev rev-d2">
           <div class="hero-award-grid">
-            <div class="hero-award"><img src="assets/images/award01.svg" alt="業界口コミNo.1"></div>
-            <div class="hero-award"><img src="assets/images/award02.svg" alt="合格内定率No.1"></div>
-            <div class="hero-award"><img src="assets/images/award03.svg" alt="短期離職率1%以内"></div>
-            <div class="hero-award"><img src="assets/images/award04.svg" alt="転職成功者の89%が年収アップ"></div>
+            <div class="hero-award"><img width="129" height="130" src="assets/images/award01.svg" alt="業界口コミNo.1"></div>
+            <div class="hero-award"><img width="129" height="130" src="assets/images/award02.svg" alt="合格内定率No.1"></div>
+            <div class="hero-award"><img width="129" height="130" src="assets/images/award03.svg" alt="短期離職率1%以内"></div>
+            <div class="hero-award"><img width="129" height="130" src="assets/images/award04.svg" alt="転職成功者の89%が年収アップ"></div>
           </div>
-          <p class="hero-award-note">※Googleビジネスプロフィールの口コミ評価4.9・600件以上（2026年7月時点）。年収UP率は転職成功者、短期離職率は入社者を対象とした当社集計。バッジ文言は公開前に正式な実績内容へ差し替えてください。</p>
+          <div class="hero-awards-sp-stack">
+            <img width="1017" height="319" src="assets/images/award-wide01.png" alt="メーカー転職支援サービス メーカー転職 業界口コミ No.1 ※1">
+            <img width="1008" height="319" src="assets/images/award-wide02.png" alt="メーカー転職支援サービス 合格内定率 企業多数 No.1 ※2">
+          </div>
+          <p class="hero-award-note"><span class="hero-award-note-pc">※Googleビジネスプロフィールの口コミ評価4.9・600件以上（2026年7月時点）。年収UP率は転職成功者、短期離職率は入社者を対象とした当社集計。</span><span class="hero-award-note-sp">※1 Google Business Profileのレビュー件数500件以上かつ当社調べ<br>※2 複数企業で決定率No.1を受賞</span></p>
         </div>
       </div>
       <div class="hero-visual rev rev-d1" aria-hidden="true">
-        <img class="hero-person" src="assets/images/top-fv.png" alt="">
+        <img class="hero-person" width="1800" height="1200" src="assets/images/top-fv.png" alt="">
       </div>
     </div>
   </section>
 
   <!-- ロゴスライダー -->
-  <div class="logo-marquee" aria-label="取引企業ロゴ">
+  <div class="logo-marquee" role="group" aria-label="取引企業のロゴ一覧">
     <div class="logo-marquee-row"><div class="logo-marquee-track logo-marquee-track--ltr" id="logoRow1"></div></div>
     <div class="logo-marquee-row"><div class="logo-marquee-track logo-marquee-track--rtl" id="logoRow2"></div></div>
   </div>
@@ -987,7 +1050,7 @@
     <div class="section-inner">
       <div class="section-head rev">
         <span class="section-no en">01 / Your concerns</span>
-        <h2 class="section-title">その悩み、<span class="accent"><span class="mark">あきらめる理由</span></span>に<br>していませんか？</h2>
+        <h2 class="section-title"><span class="phrase">その悩み、</span><span class="phrase"><span class="accent"><span class="mark">あきらめる理由</span></span>に</span><br>していませんか？</h2>
       </div>
       <div class="pains-grid" role="list" aria-label="製造業で働く方のキャリアのお悩み">
         <article class="pain rev" role="listitem">
@@ -1119,31 +1182,31 @@
       <div class="awards-panel">
         <div class="awards-list">
           <article class="award-card rev">
-            <div class="award-company"><span class="award-company-logo award-company-logo--ihi"><img src="assets/images/logo/logo_slider19.webp" alt="IHI"></span></div>
+            <div class="award-company"><span class="award-company-logo award-company-logo--ihi"><img width="305" height="170" src="assets/images/logo/logo_slider19.webp" alt="IHI"></span></div>
             <div class="award-copy">
               <p class="award-label en">IHI AGENT AWARD 2024</p>
               <h3>優秀パートナー賞</h3>
               <p>経歴や志向を踏まえたマッチング精度と、選考成果が評価されました。</p>
             </div>
-            <div class="award-result"><span>書類選考通過率 第1位</span><span>内定決定数 第2位</span></div>
+            <div class="award-result"><p class="award-rank"><span class="award-rank-cat">書類選考通過率</span><span class="award-rank-num"><span class="num">1</span>位</span></p><p class="award-rank"><span class="award-rank-cat">内定決定数</span><span class="award-rank-num"><span class="num">2</span>位</span></p></div>
           </article>
           <article class="award-card rev rev-d1">
-            <div class="award-company"><span class="award-company-logo award-company-logo--hitachi"><img src="assets/images/logo/Hitachi_Global_Logo_Black_RGB.png" alt="HITACHI"></span></div>
+            <div class="award-company"><span class="award-company-logo award-company-logo--hitachi"><img width="1473" height="481" src="assets/images/logo/Hitachi_Global_Logo_Black_RGB.png" alt="HITACHI"></span></div>
             <div class="award-copy">
               <p class="award-label en">HITACHI AGENT AWARD 2025</p>
               <h3>TOP10 AGENT 応募決定率 第1位</h3>
               <p>求人要件とキャリア志向を結びつける、精度の高い提案力が評価されました。</p>
             </div>
-            <div class="award-result"><span>2年連続受賞</span></div>
+            <div class="award-result"><p class="award-streak"><span class="num">2</span>年連続受賞</p></div>
           </article>
           <article class="award-card rev rev-d2">
-            <div class="award-company"><span class="award-company-logo award-company-logo--omron"><img src="assets/images/logo/logo_slider11.webp" alt="OMRON"></span></div>
+            <div class="award-company"><span class="award-company-logo award-company-logo--omron"><img width="305" height="170" src="assets/images/logo/logo_slider11.webp" alt="OMRON"></span></div>
             <div class="award-copy">
               <p class="award-label en">OMRON / 2023年度</p>
               <h3>優秀パートナー賞</h3>
               <p>キャリア採用への貢献と、応募者の高い選考通過率が評価されました。</p>
             </div>
-            <div class="award-result"><span>2年連続受賞</span></div>
+            <div class="award-result"><p class="award-streak"><span class="num">2</span>年連続受賞</p></div>
           </article>
         </div>
         <p class="awards-note rev">※各社が主催するキャリア採用領域のエージェントアワードにおける受賞実績です。</p>
@@ -1156,7 +1219,7 @@
     <div class="section-inner">
       <div class="section-head rev">
         <span class="section-no en">04 / Job examples</span>
-        <h2 class="section-title">あなたの経験が活きる、<br><span class="accent">求人の一例</span></h2>
+        <h2 class="section-title"><span class="phrase">あなたの</span><span class="phrase">経験が活きる、</span><br><span class="accent">求人の一例</span></h2>
         <p class="section-sub">職種を選ぶと求人例が切り替わります。<br>非公開求人を含め、条件に合わせて個別にご案内します。</p>
       </div>
       <div class="jobs-tabs" role="tablist" aria-label="職種で求人例を切り替え">
@@ -1178,13 +1241,9 @@
         <h2 class="section-title">変わったのは、<br><span class="accent"><span class="mark">年収だけじゃない</span></span>。</h2>
         <p class="section-sub" style="margin-left:0;">年収・働き方・仕事内容。<br class="sp-br">何をどう変えたか、実際の事例でご覧ください。</p>
       </div>
-      <div class="cases-arrows rev">
-        <button id="casePrev" aria-label="前の事例へ">‹</button>
-        <button id="caseNext" aria-label="次の事例へ">›</button>
-      </div>
     </div>
     <div class="section-inner">
-      <div class="cases-scroller" id="caseScroller" aria-label="転職事例の一覧（横にスクロールできます）">
+      <div class="cases-scroller" id="caseScroller" role="group" aria-label="転職成功事例の一覧">
         <article class="case">
           <div class="case-head"><span class="case-avatar"><img src="assets/images/avatars/success-mechanical-design-v2.png" alt="" width="256" height="256" loading="lazy"></span><p>28歳・機械設計（産業機械）<small>→ EV部品メーカーへ</small></p></div>
           <div class="case-flow">
@@ -1325,10 +1384,13 @@
             <p class="section-sub">メーカーの現場、技術、採用を知る担当者が、<br class="sp-br">企業選びから書類・面接対策まで一貫して支援します。</p>
           </div>
         </div>
+        <div class="advisers-viewport">
+        <button type="button" class="advisers-arrow advisers-arrow-prev" id="advisersPrev" aria-label="前のコンサルタント">←</button>
+        <button type="button" class="advisers-arrow advisers-arrow-next" id="advisersNext" aria-label="次のコンサルタント">→</button>
         <div class="advisers-grid">
           <article class="adviser">
             <div class="adviser-visual">
-              <img src="assets/images/advisers/somekawa.jpg" alt="キャリアコンサルタント 染川健太郎" loading="lazy">
+              <img width="1400" height="760" src="assets/images/advisers/somekawa.jpg" alt="キャリアコンサルタント 染川健太郎" loading="lazy">
               <p class="adviser-quote">転職ありきではなく、<br>現職に残る選択も含めて<br>最善を考えます。</p>
               <div class="adviser-name"><h3>染川 健太郎<span>KENTARO SOMEKAWA</span></h3></div>
             </div>
@@ -1342,7 +1404,7 @@
           </article>
           <article class="adviser">
             <div class="adviser-visual">
-              <img src="assets/images/advisers/makino.jpg" alt="キャリアコンサルタント 牧野寛太" loading="lazy">
+              <img width="1400" height="760" src="assets/images/advisers/makino.jpg" alt="キャリアコンサルタント 牧野寛太" loading="lazy">
               <p class="adviser-quote">転職をゴールにせず、<br>その先のキャリアが好転する<br>選択を支援します。</p>
               <div class="adviser-name"><h3>牧野 寛太<span>KANTA MAKINO</span></h3></div>
             </div>
@@ -1356,7 +1418,7 @@
           </article>
           <article class="adviser">
             <div class="adviser-visual">
-              <img src="assets/images/advisers/kumazawa.jpg" alt="キャリアコンサルタント 熊澤武始" loading="lazy">
+              <img width="1400" height="760" src="assets/images/advisers/kumazawa.jpg" alt="キャリアコンサルタント 熊澤武始" loading="lazy">
               <p class="adviser-quote">企業との<br>マッチ度にこだわり、<br>後悔しないキャリア選択を<br>支えます。</p>
               <div class="adviser-name"><h3>熊澤 武始<span>TAKESHI KUMAZAWA</span></h3></div>
             </div>
@@ -1370,7 +1432,7 @@
           </article>
           <article class="adviser">
             <div class="adviser-visual">
-              <img src="assets/images/advisers/suzuki-yuya.jpg" alt="キャリアコンサルタント 鈴木侑弥" loading="lazy">
+              <img width="1400" height="760" src="assets/images/advisers/suzuki-yuya.jpg" alt="キャリアコンサルタント 鈴木侑弥" loading="lazy">
               <p class="adviser-quote">求人票だけでは<br>分からない情報まで届け、<br>専門性が活きる<br>環境を一緒に探します。</p>
               <div class="adviser-name"><h3>鈴木 侑弥<span>YUYA SUZUKI</span></h3></div>
             </div>
@@ -1383,12 +1445,9 @@
             </div>
           </article>
         </div>
-        <div class="advisers-controls" aria-label="コンサルタント一覧の操作">
-          <div class="advisers-dots" id="advisersDots"></div>
-          <div class="advisers-arrows">
-            <button type="button" id="advisersPrev" aria-label="前のコンサルタント">←</button>
-            <button type="button" id="advisersNext" aria-label="次のコンサルタント">→</button>
-          </div>
+        </div>
+        <div class="advisers-controls" role="group" aria-label="コンサルタント一覧の操作">
+          <div class="advisers-rail-track" id="advisersDots"></div>
         </div>
       </div>
     </div>
@@ -1399,7 +1458,7 @@
     <div class="section-inner">
       <div class="section-head rev">
         <span class="section-no en">08 / Simple steps</span>
-        <h2 class="section-title">働きながらでも進められる、<br><span class="accent">5つのステップ</span></h2>
+        <h2 class="section-title"><span class="phrase">働きながらでも</span><span class="phrase">進められる、</span><br><span class="accent">5つのステップ</span></h2>
         <p class="section-sub">登録から内定まで、すべて無料。<br class="sp-br">書類作成や企業との日程調整も担当者が代行します。</p>
       </div>
       <div class="flow-grid rev">
@@ -1460,49 +1519,49 @@
       <form class="closing-form rev" id="entry">
         <div class="closing-form-head">
           <h3>無料キャリア相談のお申し込み</h3>
-          <p>必要事項をご入力ください。担当者よりご連絡します。</p>
+          <p>すべて必須項目です。担当者よりご連絡します。</p>
         </div>
         <div class="closing-fields">
           <label class="closing-field">
-            <span>お名前 <em>必須</em></span>
+            <span>お名前</span>
             <input type="text" name="name" autocomplete="name" placeholder="山田 太郎" required>
           </label>
           <label class="closing-field">
-            <span>年齢 <em>必須</em></span>
+            <span>年齢</span>
             <select name="age" required><option value="">選択してください</option><option>〜24歳</option><option>25〜29歳</option><option>30〜34歳</option><option>35〜39歳</option><option>40歳〜</option></select>
           </label>
           <label class="closing-field">
-            <span>電話番号 <em>必須</em></span>
+            <span>電話番号</span>
             <input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="090-0000-0000" required>
           </label>
           <label class="closing-field">
-            <span>メールアドレス <em>必須</em></span>
+            <span>メールアドレス</span>
             <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="example@email.com" required>
           </label>
           <label class="closing-field closing-field--wide">
-            <span>現在の職種 <em>必須</em></span>
+            <span>現在の職種</span>
             <select name="role" required><option value="">選択してください</option><option>機械・生産技術</option><option>電気電子・制御</option><option>品質・生産管理</option><option>社内SE・IT</option><option>調達・管理部門</option><option>その他</option></select>
           </label>
           <label class="closing-field closing-field--wide">
-            <span>転職希望時期 <em>必須</em></span>
+            <span>転職希望時期</span>
             <select name="timing" required><option value="">選択してください</option><option>3ヶ月以内</option><option>半年以内</option><option>良い求人があれば</option><option>まずは情報収集</option></select>
           </label>
         </div>
         <button class="btn btn-primary closing-submit" type="submit">無料でキャリア相談を申し込む ›</button>
-        <p class="closing-privacy">送信によりプライバシーポリシーに同意したものとみなします。</p>
+        <p class="closing-privacy">送信により<a href="https://givecreation.com/privacypolicy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとみなします。</p>
       </form>
     </div>
   </section>
 
   <footer class="footer">
     <div class="footer-inner">
-      <img class="footer-logo" src="assets/images/givecreation-logo.jpg" alt="GIVE CREATION">
+      <img class="footer-logo" width="564" height="265" src="assets/images/givecreation-logo.png" alt="GIVE CREATION">
+      <p class="footer-company"><span>運営会社: ギブクリエーション株式会社</span><br><span>有料職業紹介事業許可番号 27-ユ-303124</span></p>
       <nav class="footer-nav" aria-label="フッターメニュー">
-        <a href="#pains">運営会社（ギブクリエーション）</a>
-        <a href="#pains">プライバシーポリシー</a>
-        <a href="#pains">利用規約</a>
+        <a href="https://givecreation.com/company/" target="_blank" rel="noopener">会社情報</a>
+        <a href="https://givecreation.com/privacypolicy/" target="_blank" rel="noopener">プライバシーポリシー</a>
       </nav>
-      <p class="footer-copy">© GIVE CREATION Inc. All rights reserved.</p>
+      <p class="footer-copy">© ギブクリエーション株式会社. All rights reserved.</p>
     </div>
   </footer>
   </div>
@@ -1683,17 +1742,7 @@
   });
   renderJobs("sales");
 
-  /* ============ 事例カルーセルの矢印 ============ */
-  var scroller = document.getElementById("caseScroller");
-  var prev = document.getElementById("casePrev");
-  var next = document.getElementById("caseNext");
-  if (scroller && prev && next) {
-    var step = function () { return scroller.querySelector(".case").getBoundingClientRect().width + 16; };
-    prev.addEventListener("click", function () { scroller.scrollBy({ left: -step(), behavior: "smooth" }); });
-    next.addEventListener("click", function () { scroller.scrollBy({ left: step(), behavior: "smooth" }); });
-  }
-
-  /* ============ アドバイザー：3秒オートカルーセル ============ */
+  /* ============ アドバイザー：手動カルーセル(矢印・ドット・スワイプ。自動送りなし) ============ */
   var advisersCarousel = document.querySelector(".advisers-grid");
   var advisersPrev = document.getElementById("advisersPrev");
   var advisersNext = document.getElementById("advisersNext");
@@ -1702,58 +1751,79 @@
     var adviserCards = Array.from(advisersCarousel.querySelectorAll(".adviser"));
     var adviserIndex = 0;
     var adviserPages = 1;
-    var adviserTimer = null;
 
     function adviserStep() {
       if (!adviserCards.length) return 0;
       return adviserCards[0].getBoundingClientRect().width + 18;
     }
-    function buildAdviserDots() {
+    function adviserVisibleCount() {
       var stepWidth = adviserStep();
-      var visible = stepWidth ? Math.max(1, Math.round((advisersCarousel.clientWidth + 18) / stepWidth)) : 1;
-      adviserPages = Math.max(1, adviserCards.length - visible + 1);
+      return stepWidth ? Math.max(1, Math.round((advisersCarousel.clientWidth + 18) / stepWidth)) : 1;
+    }
+    function adviserName(card) {
+      var h = card.querySelector(".adviser-name h3");
+      return h && h.firstChild ? h.firstChild.textContent.trim() : "";
+    }
+    /* レールの1区画=コンサルタント1人。ページ数ではなく人数で作る */
+    function buildAdviserDots() {
+      adviserPages = Math.max(1, adviserCards.length - adviserVisibleCount() + 1);
       adviserIndex = Math.min(adviserIndex, adviserPages - 1);
       advisersDots.innerHTML = "";
-      for (var i = 0; i < adviserPages; i++) {
-        var dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", (i + 1) + "ページ目を表示");
-        dot.dataset.index = String(i);
-        dot.addEventListener("click", function () { goToAdviser(Number(this.dataset.index), true); });
-        advisersDots.appendChild(dot);
-      }
+      adviserCards.forEach(function (card, i) {
+        var seg = document.createElement("button");
+        seg.type = "button";
+        seg.setAttribute("aria-label", (adviserName(card) || (i + 1) + "人目") + "を表示");
+        seg.dataset.index = String(i);
+        seg.addEventListener("click", function () { goToAdviser(Number(this.dataset.index)); });
+        advisersDots.appendChild(seg);
+      });
       updateAdviserDots();
     }
     function updateAdviserDots() {
-      advisersDots.querySelectorAll("button").forEach(function (dot, i) {
-        dot.classList.toggle("is-active", i === adviserIndex);
+      var visible = adviserVisibleCount();
+      advisersDots.querySelectorAll("button").forEach(function (seg, i) {
+        seg.classList.toggle("is-active", i >= adviserIndex && i < adviserIndex + visible);
       });
+      advisersPrev.disabled = adviserIndex <= 0;
+      advisersNext.disabled = adviserIndex >= adviserPages - 1;
     }
-    function goToAdviser(index, restart) {
-      adviserIndex = (index + adviserPages) % adviserPages;
+    function goToAdviser(index) {
+      adviserIndex = Math.min(adviserPages - 1, Math.max(0, index));
       advisersCarousel.scrollTo({ left: adviserIndex * adviserStep(), behavior: reduceMotion ? "auto" : "smooth" });
       updateAdviserDots();
-      if (restart) startAdviserAuto();
     }
-    function startAdviserAuto() {
-      clearInterval(adviserTimer);
-      if (!reduceMotion && adviserPages > 1) adviserTimer = setInterval(function () { goToAdviser(adviserIndex + 1, false); }, 3000);
-    }
-    advisersPrev.addEventListener("click", function () { goToAdviser(adviserIndex - 1, true); });
-    advisersNext.addEventListener("click", function () { goToAdviser(adviserIndex + 1, true); });
-    advisersCarousel.addEventListener("pointerenter", function () { clearInterval(adviserTimer); });
-    advisersCarousel.addEventListener("pointerleave", startAdviserAuto);
-    advisersCarousel.addEventListener("focusin", function () { clearInterval(adviserTimer); });
-    advisersCarousel.addEventListener("focusout", startAdviserAuto);
+    advisersPrev.addEventListener("click", function () { goToAdviser(adviserIndex - 1); });
+    advisersNext.addEventListener("click", function () { goToAdviser(adviserIndex + 1); });
     advisersCarousel.addEventListener("scroll", function () {
       var stepWidth = adviserStep();
       if (!stepWidth) return;
       adviserIndex = Math.min(adviserPages - 1, Math.max(0, Math.round(advisersCarousel.scrollLeft / stepWidth)));
       updateAdviserDots();
     }, { passive: true });
-    addEventListener("resize", function () { buildAdviserDots(); startAdviserAuto(); });
+    addEventListener("resize", buildAdviserDots);
     buildAdviserDots();
-    startAdviserAuto();
+  }
+
+  /* ============ モバイル固定CTA：ヒーローCTA通過後に出現・フォーム表示中は隠す ============ */
+  var stickyBar = document.querySelector(".sticky-cta");
+  var heroCtaEl = document.querySelector(".hero-cta");
+  var formSection = document.getElementById("entry");
+  if (stickyBar && heroCtaEl && formSection) {
+    var heroCtaPassed = false;
+    var formInView = false;
+    var updateStickyBar = function () {
+      stickyBar.classList.toggle("is-shown", heroCtaPassed && !formInView);
+    };
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        heroCtaPassed = !en.isIntersecting && en.boundingClientRect.top < 0;
+      });
+      updateStickyBar();
+    }).observe(heroCtaEl);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { formInView = en.isIntersecting; });
+      updateStickyBar();
+    }).observe(formSection);
   }
 
   /* ============ 最終セクション：通常フォーム ============ */
