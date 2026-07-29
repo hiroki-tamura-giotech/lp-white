@@ -715,7 +715,9 @@
 
     /* ============ モバイル追従CTA ============ */
     .sticky-cta {
-      position: fixed; z-index: 70; left: 10px; right: 10px; bottom: 10px;
+      position: fixed; z-index: 70; left: 10px; right: 10px;
+      /* ホームインジケータ(iPhone)と重ならないよう安全領域を足す */
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
       display: none; gap: 8px;
       padding: 6px;
       background: rgba(255, 255, 255, .95);
@@ -723,7 +725,7 @@
       box-shadow: 0 -6px 40px rgba(7, 28, 54, .22);
       backdrop-filter: blur(12px);
     }
-    .sticky-cta .btn { flex: 1; min-height: 44px; font-size: 12.5px; padding: 7px 14px; }
+    .sticky-cta .btn { flex: 1; min-height: 52px; font-size: 14px; padding: 9px 14px; }
     /* ヒーローCTA通過後に出現・フォーム表示中は隠す(JSで.is-shownを制御)。
        transformだけだと画面外でもフォーカス可能なままなので visibility を併用して
        タブ順・支援技術から外す(visibilityは離散的に切り替わるためスライドは維持される) */
