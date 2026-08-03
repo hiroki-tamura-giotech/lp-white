@@ -387,7 +387,8 @@
     .awards-list { border-top: 1px solid rgba(16, 43, 82, .2); }
     .award-card {
       position: relative;
-      display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 24px; align-items: center;
+      /* 3列目は社ごとに内容(連続受賞/実績/順位)の文字量が違うため、幅を固定して行ごとの左右位置を揃える */
+      display: grid; grid-template-columns: 132px minmax(0, 1fr) 118px; gap: 24px; align-items: center;
       min-height: 146px; padding: 26px 8px;
       border-bottom: 1px solid rgba(16, 43, 82, .16);
       color: inherit;
@@ -395,21 +396,27 @@
     .award-company { display: flex; flex-direction: column; gap: 9px; }
     .award-company strong { color: var(--navy); font-family: var(--sans); font-size: 23px; font-weight: 800; letter-spacing: .06em; line-height: 1; }
     .award-company small { color: var(--faint); font-family: var(--num); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
-    .award-company-logo { display: block; width: auto; height: auto; overflow: visible; }
-    .award-company-logo img { display: block; width: auto; height: auto; max-width: none; object-fit: contain; object-position: center; mix-blend-mode: multiply; transform: none; }
+    /* ロゴ画像は社ごとに余白量が違うため、左端ではなくロゴ枠の中央で揃える */
+    .award-company-logo { display: block; width: 100%; height: auto; overflow: visible; }
+    .award-company-logo img { display: block; width: auto; height: auto; max-width: none; margin-inline: auto; object-fit: contain; object-position: center; mix-blend-mode: multiply; transform: none; }
     .award-company-logo--ihi img { width: 112px; }
     .award-company-logo--hitachi img { width: 112px; }
     .award-company-logo--omron img { width: 118px; }
+    .award-company-logo--kubota img { width: 118px; }
+    /* 余白のないトリミング画像のため、他社と見た目の大きさを合わせるには幅を抑える */
+    .award-company-logo--astemo img { width: 78px; }
     .award-copy .award-label { margin: 0 0 7px; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
     .award-copy h3 { margin: 0; color: var(--navy); font-family: var(--serif); font-size: clamp(17px, 1.55vw, 21px); font-weight: 650; line-height: 1.55; letter-spacing: .035em; }
     .award-copy p { margin: 8px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.8; }
-    .award-result { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; min-width: 118px; }
+    .award-result { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+    .award-streak { display: flex; align-items: baseline; gap: 3px; margin: 0; color: var(--navy); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .award-streak .num { font-size: 20px; line-height: .95; }
+    /* 年数の実績を持たない賞は、カテゴリ+数値(award-rank)か短い一言(award-fact)で右カラムを揃える */
     .award-rank { display: grid; justify-items: end; gap: 2px; margin: 0; }
     .award-rank-cat { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
     .award-rank-num { display: flex; align-items: baseline; gap: 3px; color: var(--navy); font-size: 11.5px; font-weight: 700; }
     .award-rank-num .num { font-size: 20px; line-height: .95; }
-    .award-streak { display: flex; align-items: baseline; gap: 3px; margin: 0; color: var(--navy); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
-    .award-streak .num { font-size: 20px; line-height: .95; }
+    .award-fact { margin: 0; color: var(--navy); font-size: 11.5px; font-weight: 700; line-height: 1.6; text-align: right; }
     .awards-note { margin: 15px 0 0; color: var(--faint); font-size: 10px; line-height: 1.7; text-align: right; }
 
     /* ============ 04 求人例 ============ */
@@ -910,15 +917,18 @@
       .award-company-logo img { max-width: 100%; }
       .award-company-logo--ihi img,
       .award-company-logo--hitachi img,
-      .award-company-logo--omron img { width: 82px; }
+      .award-company-logo--omron img,
+      .award-company-logo--kubota img { width: 82px; }
+      .award-company-logo--astemo img { width: 58px; }
       .award-copy { grid-column: 2; width: 100%; min-width: 0; }
       .award-copy .award-label { margin-bottom: 5px; font-size: 10px; letter-spacing: .07em; overflow-wrap: anywhere; }
       .award-copy h3 { font-size: 16px; line-height: 1.55; }
       .award-copy p { margin-top: 6px; font-size: 10.5px; line-height: 1.75; overflow-wrap: anywhere; }
-      .award-result { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 6px 24px; width: 100%; margin-top: 0; min-width: 0; }
+      .award-result { grid-column: 2; align-items: flex-start; width: 100%; margin-top: 0; min-width: 0; }
+      .award-streak .num { font-size: 16px; }
       .award-rank { justify-items: start; }
       .award-rank-num .num { font-size: 16px; }
-      .award-streak .num { font-size: 16px; }
+      .award-fact { text-align: left; }
       .awards-note { margin-top: 8px; text-align: left; }
       .jobs-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 28px; }
       .jobs-tabs button { min-height: 50px; padding: 9px 6px; font-size: 11.5px; }
@@ -1187,31 +1197,49 @@
       <div class="awards-panel">
         <div class="awards-list">
           <article class="award-card rev">
-            <div class="award-company"><span class="award-company-logo award-company-logo--ihi"><img width="305" height="170" src="assets/images/logo/logo_slider19.webp" alt="IHI"></span></div>
-            <div class="award-copy">
-              <p class="award-label en">IHI AGENT AWARD 2024</p>
-              <h3>優秀パートナー賞</h3>
-              <p>経歴や志向を踏まえたマッチング精度と、選考成果が評価されました。</p>
-            </div>
-            <div class="award-result"><p class="award-rank"><span class="award-rank-cat">書類選考通過率</span><span class="award-rank-num"><span class="num">1</span>位</span></p><p class="award-rank"><span class="award-rank-cat">内定決定数</span><span class="award-rank-num"><span class="num">2</span>位</span></p></div>
-          </article>
-          <article class="award-card rev rev-d1">
             <div class="award-company"><span class="award-company-logo award-company-logo--hitachi"><img width="1473" height="481" src="assets/images/logo/Hitachi_Global_Logo_Black_RGB.png" alt="HITACHI"></span></div>
             <div class="award-copy">
               <p class="award-label en">HITACHI AGENT AWARD 2025</p>
-              <h3>TOP10 AGENT 応募決定率 第1位</h3>
+              <h3>TOP10 AGENT 選出</h3>
               <p>求人要件とキャリア志向を結びつける、精度の高い提案力が評価されました。</p>
+            </div>
+            <div class="award-result"><p class="award-streak"><span class="num">3</span>年連続受賞</p></div>
+          </article>
+          <article class="award-card rev rev-d1">
+            <div class="award-company"><span class="award-company-logo award-company-logo--ihi"><img width="305" height="170" src="assets/images/logo/logo_slider19.webp" alt="IHI"></span></div>
+            <div class="award-copy">
+              <p class="award-label en">IHI AGENT AWARD 2025</p>
+              <h3>優秀パートナー賞</h3>
+              <p>経歴や志向を踏まえたマッチング精度と、選考成果が評価されました。</p>
             </div>
             <div class="award-result"><p class="award-streak"><span class="num">2</span>年連続受賞</p></div>
           </article>
           <article class="award-card rev rev-d2">
             <div class="award-company"><span class="award-company-logo award-company-logo--omron"><img width="305" height="170" src="assets/images/logo/logo_slider11.webp" alt="OMRON"></span></div>
             <div class="award-copy">
-              <p class="award-label en">OMRON / 2023年度</p>
+              <p class="award-label en">OMRON / 2024年度</p>
               <h3>優秀パートナー賞</h3>
               <p>キャリア採用への貢献と、応募者の高い選考通過率が評価されました。</p>
             </div>
             <div class="award-result"><p class="award-streak"><span class="num">2</span>年連続受賞</p></div>
+          </article>
+          <article class="award-card rev rev-d3">
+            <div class="award-company"><span class="award-company-logo award-company-logo--astemo"><img width="2884" height="794" src="assets/images/logo/Astemo_Logo_Red.png" alt="Astemo"></span></div>
+            <div class="award-copy">
+              <p class="award-label en">ASTEMO AGENT AWARD 2026</p>
+              <h3>ニューフェイス賞</h3>
+              <p>技術領域への深い理解と、短期間での採用決定実績が評価されました。</p>
+            </div>
+            <div class="award-result"><p class="award-fact">契約翌月から<br>採用決定</p></div>
+          </article>
+          <article class="award-card rev rev-d3">
+            <div class="award-company"><span class="award-company-logo award-company-logo--kubota"><img width="305" height="170" src="assets/images/logo/logo_slider14.webp" alt="クボタ"></span></div>
+            <div class="award-copy">
+              <p class="award-label en">KUBOTA AGENT AWARD 2023</p>
+              <h3>Best Growth賞</h3>
+              <p>採用決定数の飛躍的な伸びと、コンサルティング品質が評価されました。</p>
+            </div>
+            <div class="award-result"><p class="award-rank"><span class="award-rank-cat">決定数の伸び</span><span class="award-rank-num"><span class="num">1</span>位</span></p></div>
           </article>
         </div>
         <p class="awards-note rev">※各社が主催するキャリア採用領域のエージェントアワードにおける受賞実績です。</p>
